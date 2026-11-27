@@ -1,8 +1,10 @@
+
 -- =====================================================
 -- Projeto: Sistema de Gerenciamento de Bares
 -- Banco de dados: PostgreSQL
 -- Autor: Eraldo de Oliveira Silva Neto
 -- Objetivo: Criação da estrutura do banco de dados
+-- Versão: 2.0 - Normalização de funcionários e cargos
 -- =====================================================
 
 -- 01. Tabela de cargos
@@ -17,7 +19,11 @@ CREATE TABLE funcionarios (
     id_funcionario SERIAL PRIMARY KEY,
     nome_funcionario VARCHAR(100),
     cpf_funcionario VARCHAR(100),
-    cargo VARCHAR(50)
+    id_cargo INTEGER NOT NULL,
+
+    CONSTRAINT fk_funcionario_cargo
+        FOREIGN KEY (id_cargo)
+        REFERENCES cargos(id_cargo)
 );
 
 -- 03. Tabela de produtos
@@ -78,3 +84,4 @@ CREATE TABLE itens_pedido (
         FOREIGN KEY (id_produto)
         REFERENCES produtos(id_produto)
 );
+
