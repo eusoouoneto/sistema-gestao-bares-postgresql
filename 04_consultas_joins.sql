@@ -23,10 +23,10 @@ ON f.id_funcionario = p.id_funcionario;
 
 
 -- Consulta 02: Auditoria de funcionários e pedidos.
--- Objetivo: identificar todos os funcionários,
+-- Objetivo: identificar todos os funcionários e seus cargos,
 -- incluindo aqueles sem pedidos registrados.
 -- Técnica utilizada: LEFT JOIN com três tabelas.
--- Resultado esperado: 9 registros.
+-- Resultado validado: 9 registros.
 
 SELECT f.nome_funcionario,
        c.nome_cargo,
@@ -41,7 +41,7 @@ ON f.id_funcionario = p.id_funcionario;
 
 -- Consulta 03: Auditoria dos pedidos cadastrados.
 -- Objetivo: identificar todos os pedidos,
--- incluindo eventuais pedidos sem funcionários associados.
+-- preservando os registros da tabela pedidos.
 -- Técnica utilizada: RIGHT JOIN.
 -- Resultado esperado: 4 registros.
 
@@ -58,7 +58,7 @@ ON f.id_funcionario = p.id_funcionario;
 -- Objetivo: identificar todos os funcionários e pedidos,
 -- independentemente da existência de correspondência.
 -- Técnica utilizada: LEFT JOIN e FULL OUTER JOIN.
--- Resultado esperado: 9 registros.
+-- Resultado validado: 9 registros.
 
 SELECT f.nome_funcionario,
        c.nome_cargo,
