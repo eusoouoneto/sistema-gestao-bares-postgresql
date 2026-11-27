@@ -1,3 +1,4 @@
+
 # Evidências de Execução SQL
 
 ## Objetivo
@@ -10,6 +11,18 @@ Documentar a execução e a validação das consultas SQL desenvolvidas no proje
 - pgAdmin 4
 - Banco de dados: BARES
 - Dados fictícios para fins educacionais
+- Versão 2.0 — Normalização de funcionários e cargos
+
+## Melhorias implementadas na versão 2.0
+
+- Normalização da tabela de funcionários.
+- Centralização dos cargos e salários na tabela cargos.
+- Implementação de chave estrangeira (FOREIGN KEY).
+- Relacionamento entre funcionários e cargos por meio de id_cargo.
+- Remoção da coluna redundante cargo.
+- Atualização das consultas envolvendo múltiplas tabelas.
+- Validação dos relacionamentos e da integridade dos dados.
+- Atualização das evidências de execução SQL.
 
 ## Consultas básicas
 
@@ -57,23 +70,32 @@ Identificação dos funcionários responsáveis pelos pedidos cadastrados.
 
 ### Consulta 06 - LEFT JOIN
 
-Identificação de todos os funcionários, incluindo aqueles sem pedidos registrados.
+Relacionamento entre as tabelas funcionarios, cargos e pedidos, preservando todos os funcionários, inclusive aqueles sem pedidos registrados.
 
 **Resultado:** 9 registros retornados.
+
+**Validação:**
+
+- 7 funcionários cadastrados.
+- 2 funcionários com pedidos.
+- 5 funcionários sem pedidos.
+- 4 pedidos registrados.
 
 ![Consulta 06](06_consulta_left_join.png)
 
 ### Consulta 07 - RIGHT JOIN
 
-Identificação de todos os pedidos, incluindo aqueles que eventualmente não possuam funcionários associados.
+Identificação de todos os pedidos cadastrados, preservando os registros da tabela pedidos.
 
 **Resultado:** 4 registros retornados.
+
+A integridade referencial garante a associação dos pedidos aos funcionários cadastrados.
 
 ![Consulta 07](07_consulta_right_join.png)
 
 ### Consulta 08 - FULL OUTER JOIN
 
-Auditoria completa de funcionários e pedidos, preservando os registros de ambas as tabelas.
+Auditoria completa de funcionários e pedidos, incluindo as informações de cargos provenientes da estrutura normalizada.
 
 **Resultado:** 9 registros retornados.
 
@@ -92,8 +114,37 @@ Auditoria completa de funcionários e pedidos, preservando os registros de ambas
 | 07 | RIGHT JOIN | 4 | Validado |
 | 08 | FULL OUTER JOIN | 9 | Validado |
 
+## Validação da estrutura do banco de dados
+
+| Tabela | Quantidade de registros |
+|---|---:|
+| cargos | 4 |
+| funcionarios | 7 |
+| produtos | 4 |
+| espacos | 2 |
+| mesas | 4 |
+| pedidos | 4 |
+| itens_pedido | 7 |
+| **Total** | **32** |
+
+## Competências aplicadas
+
+- Linguagem SQL.
+- PostgreSQL.
+- Modelagem de banco de dados relacional.
+- Normalização de dados.
+- Chaves primárias e estrangeiras.
+- Integridade referencial.
+- Consultas envolvendo múltiplas tabelas.
+- Auditoria e validação de dados.
+- Diagnóstico de erros SQL.
+- Documentação técnica.
+- Versionamento com GitHub.
+
 ## Conclusão
 
 As oito consultas foram executadas e validadas no PostgreSQL, demonstrando a aplicação prática de SQL em atividades de suporte a sistemas, análise de informações, relacionamento de tabelas e auditoria de dados operacionais.
 
-A reprodução completa do banco de dados em um novo ambiente permanece como etapa de validação do projeto.
+A versão 2.0 apresenta melhorias na organização dos dados, redução de redundância e integridade referencial, proporcionando uma estrutura mais consistente e facilitando a manutenção do banco de dados.
+
+A reprodução completa da versão 2.0 em um novo ambiente permanece como etapa de validação do projeto.
